@@ -1,0 +1,193 @@
+<div class="blog-post-container">
+  <div class="blog-post-wrapper">
+    <!-- Header -->
+    <div class="header">
+      <button class="back-button" [routerLink]="['/adminpanel/post']">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path
+            d="M12.5 15L7.5 10L12.5 5"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+      <h1 class="page-title">Create Blog Post</h1>
+      <div class="header-actions">
+        <button class="btn-secondary" (click)="preview()">Preview</button>
+        <button class="btn-secondary" (click)="saveAsDraft()">
+          Save as Draft
+        </button>
+        <button class="btn-primary" (click)="publish()">Publish</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+      <!-- Title -->
+      <div class="form-section">
+        <div class="section-left">
+          <label class="section-label">Blog Post Title</label>
+          <p class="section-description">Create a strong blog post title</p>
+        </div>
+        <div class="section-right">
+          <input
+            type="text"
+            class="input-field"
+            [(ngModel)]="blogPost.title"
+              (ngModelChange)="onTitleChange($event)"
+            placeholder="Enter your blog post title"
+          />
+
+          <input
+            type="text"
+            class="input-field"
+            [(ngModel)]="blogPost.slug"
+            placeholder="Slug"
+          />
+        </div>
+      </div>
+
+      <!-- Author & Date -->
+      <div class="form-section">
+        <div class="section-left">
+          <label class="section-label">Author & Date</label>
+          <p class="section-description">Set author name and publish date</p>
+        </div>
+        <div class="section-right">
+          <input
+            type="text"
+            class="input-field"
+            [(ngModel)]="blogPost.author"
+            placeholder="Author name"
+          />
+          <input
+            type="date"
+            class="input-field"
+            [(ngModel)]="blogPost.publishDate"
+          />
+        </div>
+      </div>
+
+      <!-- Featured Image -->
+      <div class="form-section">
+        <div class="section-left">
+          <label class="section-label">Hero Image</label>
+          <p class="section-description">Upload a hero image</p>
+        </div>
+        <div class="section-right">
+          <div *ngIf="!imagePreview" class="image-upload-area">
+            <input
+              type="file"
+              id="imageUpload"
+              (change)="onFileSelected($event)"
+              accept="image/*"
+            />
+            <label for="imageUpload" class="upload-label"
+              >Click to upload or drag & drop</label
+            >
+          </div>
+          <div *ngIf="imagePreview" class="image-preview">
+            <img [src]="imagePreview" class="preview-img" />
+            <button class="remove-image-btn" (click)="removeImage()">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Blog -->
+<div class="form-section">
+  <div class="section-left">
+    <label class="section-label">Feature this blog</label>
+    <p class="section-description">Check to make this blog appear as featured</p>
+  </div>
+  <div class="section-right">
+    <label class="checkbox-container">
+  <input type="checkbox" id="featuredBlog" [(ngModel)]="blogPost.featured" />
+  <span class="checkmark"></span>
+  Featured Blog
+</label>
+    
+  </div>
+</div>
+
+      <!-- Content / Quill Editor -->
+      <div class="form-section">
+        <div class="section-left">
+          <label class="section-label">Content</label>
+          <p class="section-description">
+            Write your blog post content with rich media
+          </p>
+        </div>
+        <div class="section-right">
+          <quill-editor
+            [(ngModel)]="blogPost.content"
+            [modules]="modules"
+            style="height: 300px"
+          ></quill-editor>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="categories">
+        <div class="catgories-left">
+          <label class="categories-label">Categories</label>
+          <p class="categories-description">Select relevant categories</p>
+        </div>
+        <div class="catgories-right">
+          <div class="category-list">
+            <button
+              type="button"
+              class="category-btn"
+              *ngFor="let category of availableCategories"
+              [class.selected]="blogPost.category.includes(category)"
+              (click)="toggleItem(category, 'category')"
+            >
+              {{ category }}
+            </button>
+          </div>
+          <div class="selected-categories">
+            <span
+              class="category-chip"
+              *ngFor="let category of blogPost.category"
+            >
+              {{ category }}
+              <button type="button" (click)="removeItem(category, 'category')">
+                ×
+              </button>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tags -->
+      <div class="tags">
+        <div class="tags-left">
+          <label class="tags-label">Tags</label>
+          <p class="tag-description">Add relevant tags</p>
+        </div>
+        <div class="tag-right">
+          <div class="tag-list">
+            <button
+              type="button"
+              class="tag-btn"
+              *ngFor="let tag of availableTags"
+              [class.selected]="blogPost.tags.includes(tag)"
+              (click)="toggleItem(tag, 'tag')"
+            >
+              {{ tag }}
+            </button>
+          </div>
+          <div class="selected-tags">
+            <span class="tag-chip" *ngFor="let tag of blogPost.tags">
+              {{ tag }}
+              <button type="button" (click)="removeItem(tag, 'tag')">×</button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

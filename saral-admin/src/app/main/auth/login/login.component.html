@@ -1,0 +1,86 @@
+<div class="auth-container">
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <h1>Login</h1>
+      <form
+        [formGroup]="loginForm"
+        (ngSubmit)="handleSubmit()"
+        class="form-container"
+      >
+        <!-- Email -->
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-envelope input-icon"></i>
+            <input
+              type="email"
+              formControlName="email"
+              class="form-input"
+              placeholder="you@example.com"
+              [ngClass]="{ error: emailErr }"
+            />
+          </div>
+          <p *ngIf="emailErr" class="error-text">{{ emailErr }}</p>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              class="form-input password-input"
+              [ngClass]="{ error: passwordErr }"
+              placeholder="••••••••"
+            />
+            <button
+              type="button"
+              (click)="togglePasswordVisibility()"
+              class="password-toggle"
+            >
+              <i *ngIf="!showPassword" class="fa-solid fa-eye"></i>
+              <i *ngIf="showPassword" class="fa-solid fa-eye-slash"></i>
+            </button>
+          </div>
+          <p *ngIf="passwordErr" class="error-text">{{ passwordErr }}</p>
+        </div>
+
+        <!-- Remember Me & Forgot -->
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input
+              type="checkbox"
+              formControlName="rememberMe"
+              class="checkbox"
+            />
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <!-- Locked Alert -->
+        <!-- <div class="alert lock" *ngIf="isLocked">
+          <i class="fa-solid fa-lock"></i>
+          Too many failed attempts. Try again in {{ lockSeconds }} seconds
+        </div> -->
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="isLocked || isLoading"
+        >
+          <span *ngIf="!isLoading">Sign In</span>
+          <span *ngIf="isLoading">Processing...</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Global Notification -->
+<div *ngIf="message" class="notification" [ngClass]="messageType">
+  {{ message }}
+</div>

@@ -1,0 +1,33 @@
+<div class="container mt-4" *ngIf="blogPost; else loadingOrError">
+  <div class="blog-detail">
+
+    <!-- Featured Image -->
+    <img *ngIf="blogPost?.heroImage"
+         [src]="blogPost.heroImage"
+         [alt]="blogPost.title"
+         class="featured-image mb-4">
+
+    <!-- Title -->
+    <h1 class="blog-title mb-2">{{ blogPost.title }}</h1>
+
+    <!-- Author & Date -->
+    <p class="text-muted mb-4">
+      By {{ blogPost.author }} | {{ blogPost.publishDate | date:'mediumDate' }}
+    </p>
+
+    <!-- Categories & Tags -->
+    <div class="mb-4">
+      <span *ngFor="let cat of blogPost.category" class="badge bg-primary me-1">{{ cat }}</span>
+      <span *ngFor="let tag of blogPost.tags" class="badge bg-secondary me-1">{{ tag }}</span>
+    </div>
+
+    <!-- Content -->
+    <div class="blog-content" [innerHTML]="blogPost.content"></div>
+
+  </div>
+</div>
+
+<ng-template #loadingOrError>
+  <div *ngIf="loading" class="text-center">Loading...</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+</ng-template>
